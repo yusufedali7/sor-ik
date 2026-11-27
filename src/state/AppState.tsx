@@ -7,6 +7,7 @@ import { newId, nowISO } from '../lib/clock'
 import { createTicketNumber } from '../lib/ticket'
 import { employees, faqs as mockFaqs, leaveHistory, overtime, policies, TODAY } from '../mocks'
 import type { Employee, FaqItem, Feedback, LeaveRecord, QuestionLogEntry, Ticket } from '../types'
+import { type ChatStore, EMPTY_CHAT_STORE, sanitizeChatStore } from '../types/chat'
 
 type Theme = 'light' | 'dark'
 
@@ -27,6 +28,9 @@ export interface AppState {
   questionLog: QuestionLogEntry[]
   logQuestion(e: Omit<QuestionLogEntry, 'id' | 'at'>): void
   engineData: EngineData
+  /** Sohbetler uygulama düzeyinde tutulur; sayfa değişse de bekleyen cevaplar kaybolmaz. */
+  chatStore: ChatStore
+  setChatStore(fn: (prev: ChatStore) => ChatStore): void
 }
 
 const AppStateContext = createContext<AppState | null>(null)
@@ -47,6 +51,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [tickets, setTickets] = useLocalStorage<Ticket[]>('tickets', [])
   const [feedback, setFeedbackMap] = useLocalStorage<Record<string, Feedback>>('feedback', {})
   const [questionLog, setQuestionLog] = useLocalStorage<QuestionLogEntry[]>('questionLog', [])
+  const [chatStore, setChatStore] = useLocalStorage<ChatStore>('chats', EMPTY_CHAT_STORE, sanitizeChatStore)
 
   // Bozuk/eskimiş bir kullanıcı id'si kaydedilmişse ilk çalışana düş.
   const currentEmployee = employees.find((e) => e.id === currentId) ?? employees[0]
@@ -127,6 +132,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     questionLog: Array.isArray(questionLog) ? questionLog : [],
     logQuestion,
     engineData,
+    chatStore,
+    setChatStore,
   }
 
   return <AppStateContext.Provider value={value}>{children}</AppStateContext.Provider>

@@ -13,9 +13,9 @@
   --line: #e3e8f0;
   --ink: #0f1b2d;
   --ink-muted: #56637a;
-  --ink-faint: #8792a6;
-  --brand: #0d8a80;
-  --brand-strong: #0a6f67;
+  --ink-faint: #626e84;
+  --brand: #0b766d;
+  --brand-strong: #095f58;
   --brand-soft: #e3f5f2;
   --brand-ink: #075e57;
   --warn: #b45309;
@@ -24,6 +24,10 @@
   --danger-soft: #fee4e2;
   --ok: #067647;
   --ok-soft: #dcfae6;
+  /* Grafik renkleri: dataviz doğrulayıcısından geçti (açık: #fff, koyu: #111e36 yüzeyinde) */
+  --chart-1: #0d9488;
+  --chart-2: #d97706;
+  --chart-track: #e6ebf2;
   --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 4px 16px -4px rgb(15 27 45 / 0.08);
   color-scheme: light;
 }
@@ -35,7 +39,7 @@
   --line: #1f2f4e;
   --ink: #e8edf5;
   --ink-muted: #a3afc4;
-  --ink-faint: #7684a0;
+  --ink-faint: #8a98b2;
   --brand: #2dd4bf;
   --brand-strong: #5eead4;
   --brand-soft: #0f3a3c;
@@ -46,6 +50,9 @@
   --danger-soft: #3d1414;
   --ok: #47cd89;
   --ok-soft: #0b3322;
+  --chart-1: #14a294;
+  --chart-2: #cf7f0a;
+  --chart-track: #1d2c48;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px -6px rgb(0 0 0 / 0.5);
   color-scheme: dark;
 }
@@ -69,6 +76,9 @@
   --color-danger-soft: var(--danger-soft);
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-track: var(--chart-track);
   --color-navy-950: #081327;
   --color-navy-900: #0c1b36;
   --color-navy-800: #142749;

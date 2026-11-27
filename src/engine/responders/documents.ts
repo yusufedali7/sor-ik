@@ -27,8 +27,8 @@ export const orientationAnswer: Responder = (req) => {
   const parts = [
     text(
       isNewHire
-        ? `Merhaba ${employee.firstName}, ilk haftanız için plan şöyle:`
-        : `${employee.firstName}, yeni başlayanlar için hazırlanan ilk hafta planı şöyle:`,
+        ? `Merhaba ${employee.firstName}, ilk haftanız için hazırlanan plan aşağıda.`
+        : `${employee.firstName}, yeni başlayanlar için hazırlanan ilk hafta planı aşağıda.`,
     ),
     text(' Sorularınız için oryantasyon arkadaşınıza veya İK\'ya (dahili 1200) ulaşabilirsiniz.'),
   ]
