@@ -91,6 +91,11 @@ describe('kullanıcıya göre cevap', () => {
     expect(r.text).toContain('Henüz izin kullanmadınız.')
     expect(r.answer.actions).toContainEqual({ type: 'newLeaveRequest' })
   })
+  it('bağlamsız durum sorusu en son oluşturulan talebi yanıtlar (reddedilen dahil)', () => {
+    const r = ask('Son iznim onaylandı mı?', getEmployee('emp-zeynep')!)
+    expect(r.text).toContain('reddedildi')
+    expect(r.text).toContain('17.08.2026')
+  })
   it('bağlamdaki başka çalışana ait kayıt gösterilmez', () => {
     const elifCtx = ask('En son ne zaman izin aldım?', elif).context
     const r = ask('Onaylandı mı?', can, elifCtx)

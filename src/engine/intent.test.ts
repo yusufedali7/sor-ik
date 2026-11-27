@@ -64,6 +64,11 @@ describe('detectIntent', () => {
     expect(d('Onaylandı mı?')).toEqual({ intent: 'son_izin', focus: 'status', followUp: false })
   })
 
+  it('"Son iznim onaylandı mı?" zaman kelimesi içerse de durum sorusudur', () => {
+    expect(d('Son iznim onaylandı mı?')).toMatchObject({ intent: 'son_izin', focus: 'status' })
+    expect(d('En son izin talebim reddedildi mi?')).toMatchObject({ intent: 'son_izin', focus: 'status' })
+  })
+
   it('anlamsız girdiyi politika aramasına bırakır', () => {
     expect(d('   ?!').intent).toBe('politika_sorusu')
   })

@@ -70,7 +70,13 @@ export function detectIntent(question: string, ctx: ConversationContext): Intent
   // 3) Fazla mesai
   if (s.has('mesai', 'overtime')) return { intent: 'mesai', followUp: false }
 
-  // 4) İzin başvurusu
+  // 4) Kişisel durum sorusu ("Son iznim onaylandı mı?", "Talebim reddedildi mi?")
+  //    Zaman/iyelik kelimeleri içerse de soru, talebin durumunu sorar.
+  if (statusSignal && (personalLeave || timeSignal || s.has('talebim'))) {
+    return { intent: 'son_izin', focus: 'status', followUp: lastIsLeave }
+  }
+
+  // 4b) İzin başvurusu
   if (leaveTopic && (s.has('talep', 'basvur', 'olustur', 'iste', 'girmek', 'girmeli') || s.phrase('nasil al'))) {
     return withType('izin_basvurusu')
   }
@@ -80,7 +86,7 @@ export function detectIntent(question: string, ctx: ConversationContext): Intent
     return withType('son_izin', !leaveTopic && lastIsLeave)
   }
 
-  // 6) Durum sorusu ("Onaylandı mı?")
+  // 6) Kısa durum sorusu ("Onaylandı mı?")
   if (statusSignal && s.content.length <= 3) {
     return { intent: 'son_izin', focus: 'status', followUp: lastIsLeave }
   }
