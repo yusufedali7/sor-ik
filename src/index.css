@@ -1,2 +1,131 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Tasarım token'ları ------------------------------------------------
+   Kurumsal, sakin: koyu lacivert yan menü, açık gri içerik, beyaz kartlar,
+   güven veren teal vurgu. Koyu temada içerik alanı lacivert tonlarına geçer. */
+:root {
+  --surface: #f3f5f9;
+  --card: #ffffff;
+  --card-muted: #f7f9fc;
+  --line: #e3e8f0;
+  --ink: #0f1b2d;
+  --ink-muted: #56637a;
+  --ink-faint: #8792a6;
+  --brand: #0d8a80;
+  --brand-strong: #0a6f67;
+  --brand-soft: #e3f5f2;
+  --brand-ink: #075e57;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --danger: #b42318;
+  --danger-soft: #fee4e2;
+  --ok: #067647;
+  --ok-soft: #dcfae6;
+  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 4px 16px -4px rgb(15 27 45 / 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --surface: #0a1426;
+  --card: #111e36;
+  --card-muted: #0e1a30;
+  --line: #1f2f4e;
+  --ink: #e8edf5;
+  --ink-muted: #a3afc4;
+  --ink-faint: #7684a0;
+  --brand: #2dd4bf;
+  --brand-strong: #5eead4;
+  --brand-soft: #0f3a3c;
+  --brand-ink: #99f6e4;
+  --warn: #fbbf24;
+  --warn-soft: #3a2a0a;
+  --danger: #f97066;
+  --danger-soft: #3d1414;
+  --ok: #47cd89;
+  --ok-soft: #0b3322;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px -6px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-muted: var(--card-muted);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-faint: var(--ink-faint);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-navy-950: #081327;
+  --color-navy-900: #0c1b36;
+  --color-navy-800: #142749;
+  --color-navy-700: #1d355f;
+  --shadow-card: var(--shadow-card);
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection { background: var(--brand-soft); }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-card px-3.5 py-2.5 text-sm text-ink placeholder:text-faint
+      transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+}
+
+/* Kaynak bağlantısıyla açılan bölümün vurgusu */
+@keyframes section-flash {
+  0%, 60% { background-color: var(--brand-soft); box-shadow: 0 0 0 2px var(--brand); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0 transparent; }
+}
+.section-highlight { animation: section-flash 2.6s ease-out; }
+
+@keyframes typing-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+.typing-dot { animation: typing-dot 1.2s infinite ease-in-out; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fade-up 0.28s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -91,3 +91,32 @@ export interface FaqItem {
   custom?: boolean
   createdAt?: string
 }
+
+// ---- Uygulama durumu (localStorage'da tutulur) ---------------------------
+
+export interface Ticket {
+  id: string
+  number: string
+  employeeId: string
+  question: string
+  details: string
+  category: string
+  createdAt: string
+  status: 'Açık' | 'İnceleniyor'
+}
+
+export interface Feedback {
+  rating: 'up' | 'down' | null
+  comment?: string
+  question: string
+  at: string
+}
+
+export interface QuestionLogEntry {
+  id: string
+  employeeId: string
+  question: string
+  intent: import('../engine/types').Intent
+  answered: boolean
+  at: string
+}
