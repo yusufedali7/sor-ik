@@ -1,4 +1,4 @@
-import { BrainCircuit, History, SquarePen } from 'lucide-react'
+import { History, Layers, SquarePen } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { AssistantCard } from '../components/chat/AssistantCard'
@@ -79,7 +79,7 @@ export default function ChatPage() {
         <div className="flex min-w-0 items-center gap-3">
           <AssistantAvatar size="lg" />
           <div className="min-w-0">
-            <h1 className="text-base font-bold tracking-tight">Sor İK</h1>
+            <h1 className="text-lg">Sor İK</h1>
             <p className="flex items-center gap-1.5 truncate text-xs text-muted">
               <span className="size-1.5 rounded-full bg-ok" aria-hidden="true" /> Atlas Teknoloji İK asistanı
             </p>
@@ -87,11 +87,11 @@ export default function ChatPage() {
         </div>
         <div className="flex items-center gap-1.5">
           <span
-            className="group relative hidden items-center gap-1.5 rounded-full border border-brand/30 bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-ink sm:inline-flex"
+            className="group relative hidden items-center gap-1.5 rounded-full border border-gold/40 bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-ink sm:inline-flex"
             tabIndex={0}
             aria-describedby="smart-ctx-tip"
           >
-            <BrainCircuit className="size-3.5" aria-hidden="true" /> Akıllı Bağlam
+            <Layers className="size-3.5" aria-hidden="true" /> Akıllı Bağlam
             <span
               id="smart-ctx-tip"
               role="tooltip"
@@ -130,7 +130,7 @@ export default function ChatPage() {
           {messages.length === 0 ? (
             <div className="fade-up pt-4 sm:pt-10">
               <AssistantAvatar size="lg" />
-              <h2 className="mt-4 text-2xl font-bold tracking-tight">
+              <h2 className="font-display mt-4 text-[26px] leading-tight">
                 Merhaba {currentEmployee.firstName}, size nasıl yardımcı olabilirim?
               </h2>
               <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">

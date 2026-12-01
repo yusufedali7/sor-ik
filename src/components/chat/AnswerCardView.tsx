@@ -60,7 +60,7 @@ export function AnswerCardView({ card, onValue }: { card: AnswerCard; onValue(a:
           ) : (
             <>
               <p className="mb-2 flex items-baseline gap-1.5">
-                <span className="text-3xl font-bold tracking-tight text-ink">{bucket.remaining}</span>
+                <span className="font-serif text-[32px] font-semibold leading-none tracking-tight text-ink">{bucket.remaining}</span>
                 <span className="text-sm text-muted">/ {bucket.entitled} gün kaldı</span>
               </p>
               <ProgressBar used={bucket.used} pending={pending} total={bucket.entitled} label={BUCKET_LABEL[focus]} />

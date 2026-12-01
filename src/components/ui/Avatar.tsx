@@ -1,11 +1,11 @@
-import { Sparkles } from 'lucide-react'
+// Çalışan baş harfleri ve marka işaretleri. Süsleme yok: düz zemin, ince çerçeve, serif harf.
 
 const TONES = [
-  'bg-sky-100 text-sky-800 dark:bg-sky-900/60 dark:text-sky-200',
-  'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200',
-  'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200',
-  'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200',
-  'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200',
+  'bg-[#e8edf4] text-[#1e3a5f] dark:bg-[#1c2a40] dark:text-[#c7d4e8]',
+  'bg-[#f1eadc] text-[#6b5230] dark:bg-[#2a2418] dark:text-[#e3c994]',
+  'bg-[#ebe9f2] text-[#3f3a63] dark:bg-[#24223a] dark:text-[#cfcbe6]',
+  'bg-[#e6efea] text-[#24533f] dark:bg-[#17302a] dark:text-[#b9dccb]',
+  'bg-[#f3e6e4] text-[#6e3329] dark:bg-[#331d1a] dark:text-[#ebc3bc]',
 ]
 
 function toneFor(seed: string) {
@@ -20,21 +20,34 @@ export function Avatar({ initials, seed, size = 'md' }: { initials: string; seed
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold ${SIZES[size]} ${toneFor(seed ?? initials)}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full font-semibold tracking-wide ${SIZES[size]} ${toneFor(seed ?? initials)}`}
     >
       {initials}
     </span>
   )
 }
 
-/** Asistanın kimliği: teal zemin üzerinde parıltı. */
+/** Asistan: lacivert zeminde şampanya "İK" monogramı. */
 export function AssistantAvatar({ size = 'md' }: { size?: keyof typeof SIZES }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-white shadow-sm ${SIZES[size]}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-navy-900 font-serif font-semibold text-[#d8bd8a] ring-1 ring-gold/60 ring-offset-2 ring-offset-card ${SIZES[size]}`}
     >
-      <Sparkles className="size-[55%]" strokeWidth={2.2} />
+      İK
+    </span>
+  )
+}
+
+/** Atlas İK marka işareti: şampanya çerçeveli serif "A". */
+export function BrandMark({ size = 'md' }: { size?: 'sm' | 'md' }) {
+  const box = size === 'sm' ? 'size-8 text-base' : 'size-10 text-xl'
+  return (
+    <span
+      aria-hidden="true"
+      className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-[#c9a46a]/70 bg-navy-950 font-serif font-semibold text-[#d8bd8a] ${box}`}
+    >
+      A
     </span>
   )
 }

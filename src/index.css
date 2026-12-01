@@ -1,64 +1,72 @@
 @import "tailwindcss";
-@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/fraunces";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ---- Tasarım token'ları ------------------------------------------------
-   Kurumsal, sakin: koyu lacivert yan menü, açık gri içerik, beyaz kartlar,
-   güven veren teal vurgu. Koyu temada içerik alanı lacivert tonlarına geçer. */
+   Elit ve sakin: derin lacivert menü, kırık beyaz zemin, ölçülü şampanya vurgu.
+   Birincil eylemler lacivert; şampanya yalnızca vurgu (çizgi, rozet, aktif durum). */
 :root {
-  --surface: #f3f5f9;
+  --surface: #f7f5f0;
   --card: #ffffff;
-  --card-muted: #f7f9fc;
-  --line: #e3e8f0;
-  --ink: #0f1b2d;
-  --ink-muted: #56637a;
-  --ink-faint: #626e84;
-  --brand: #0b766d;
-  --brand-strong: #095f58;
-  --brand-soft: #e3f5f2;
-  --brand-ink: #075e57;
+  --card-muted: #fbfaf7;
+  --line: #e6e0d4;
+  --ink: #1b2430;
+  --ink-muted: #5b6472;
+  --ink-faint: #646b79;
+  --brand: #1e3a5f;
+  --brand-strong: #142a47;
+  --brand-soft: #f1eadc;
+  --brand-ink: #6b5230;
+  --gold: #b08d57;
+  --gold-ink: #7f6235;
   --warn: #b45309;
   --warn-soft: #fef3c7;
   --danger: #b42318;
   --danger-soft: #fee4e2;
   --ok: #067647;
   --ok-soft: #dcfae6;
-  /* Grafik renkleri: dataviz doğrulayıcısından geçti (açık: #fff, koyu: #111e36 yüzeyinde) */
-  --chart-1: #0d9488;
-  --chart-2: #d97706;
-  --chart-track: #e6ebf2;
-  --shadow-card: 0 1px 2px rgb(15 27 45 / 0.04), 0 4px 16px -4px rgb(15 27 45 / 0.08);
+  /* Grafik renkleri: dataviz doğrulayıcısından geçti (açık: #fff, koyu: #121b2b yüzeyinde) */
+  --chart-1: #2f5c9c;
+  --chart-2: #b5852e;
+  --chart-track: #ece7dd;
+  --shadow-card: 0 1px 2px rgb(27 36 48 / 0.04);
   color-scheme: light;
 }
 
 .dark {
-  --surface: #0a1426;
-  --card: #111e36;
-  --card-muted: #0e1a30;
-  --line: #1f2f4e;
-  --ink: #e8edf5;
-  --ink-muted: #a3afc4;
-  --ink-faint: #8a98b2;
-  --brand: #2dd4bf;
-  --brand-strong: #5eead4;
-  --brand-soft: #0f3a3c;
-  --brand-ink: #99f6e4;
+  --surface: #0b1220;
+  --card: #121b2b;
+  --card-muted: #0f1725;
+  --line: #223047;
+  --ink: #e9e6df;
+  --ink-muted: #a7afbd;
+  --ink-faint: #8b94a5;
+  --brand: #c9a46a;
+  --brand-strong: #dcbb85;
+  --brand-soft: #2a2418;
+  --brand-ink: #e3c994;
+  --gold: #c9a46a;
+  --gold-ink: #dcbb85;
   --warn: #fbbf24;
   --warn-soft: #3a2a0a;
   --danger: #f97066;
   --danger-soft: #3d1414;
   --ok: #47cd89;
   --ok-soft: #0b3322;
-  --chart-1: #14a294;
-  --chart-2: #cf7f0a;
-  --chart-track: #1d2c48;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px -6px rgb(0 0 0 / 0.5);
+  --chart-1: #5a86c8;
+  --chart-2: #b0801f;
+  --chart-track: #1d2a40;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.35);
   color-scheme: dark;
 }
 
 @theme inline {
-  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
   --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-muted: var(--card-muted);
@@ -79,10 +87,10 @@
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-track: var(--chart-track);
-  --color-navy-950: #081327;
-  --color-navy-900: #0c1b36;
-  --color-navy-800: #142749;
-  --color-navy-700: #1d355f;
+  --color-navy-950: #08111d;
+  --color-navy-900: #0e1a2b;
+  --color-navy-800: #16253b;
+  --color-navy-700: #213450;
   --shadow-card: var(--shadow-card);
 }
 
@@ -99,11 +107,13 @@
     border-radius: 6px;
   }
   ::selection { background: var(--brand-soft); }
+  /* Sayfa başlıkları serif: kurumsal, zamansız bir ton */
+  h1, .font-display { font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 600; letter-spacing: -0.01em; }
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-card shadow-card;
+    @apply rounded-xl border border-line bg-card shadow-card;
   }
   .input {
     /* Mobilde 16px: iOS, daha küçük yazılı alana odaklanınca sayfayı yakınlaştırıp kaydırır. */

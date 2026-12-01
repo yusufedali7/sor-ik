@@ -30,7 +30,7 @@ export default function DocumentsPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-8">
       <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">İK Dokümanları</h1>
+        <h1 className="text-[28px] leading-tight">İK Dokümanları</h1>
         <p className="mt-1 text-sm text-muted">
           Sor İK'nın cevaplarını dayandırdığı politika ve rehberler. Toplam {engineData.policies.length} doküman.
         </p>

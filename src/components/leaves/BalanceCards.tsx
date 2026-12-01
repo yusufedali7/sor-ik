@@ -24,7 +24,7 @@ export function BalanceCards({ balance }: { balance: LeaveBalance }) {
           </div>
           {b.entitled === 0 ? (
             <>
-              <p className="text-2xl font-bold tracking-tight">Henüz yok</p>
+              <p className="font-serif text-2xl font-semibold tracking-tight">Henüz yok</p>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 1. yılınızı doldurduğunuz <b className="text-ink">{formatDateTR(balance.nextEntitlementDate ?? '')}</b> tarihinde 14 gün
                 hak kazanacaksınız.
@@ -33,7 +33,7 @@ export function BalanceCards({ balance }: { balance: LeaveBalance }) {
           ) : (
             <>
               <p className="mb-3 flex items-baseline gap-1.5">
-                <span className="text-3xl font-bold tracking-tight">{b.remaining}</span>
+                <span className="font-serif text-[32px] font-semibold leading-none tracking-tight">{b.remaining}</span>
                 <span className="text-sm text-muted">/ {b.entitled} gün kaldı</span>
               </p>
               <ProgressBar used={b.used} pending={pending} total={b.entitled} label={title} />

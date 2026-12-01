@@ -35,7 +35,7 @@ export function TicketModal({ open, onClose, question }: { open: boolean; onClos
         <div className="py-2 text-center" role="status">
           <CheckCircle2 className="mx-auto mb-3 size-10 text-ok" aria-hidden="true" />
           <p className="text-sm text-muted">Talep numaranız</p>
-          <p className="mt-1 text-2xl font-bold tracking-tight text-ink">{created.number}</p>
+          <p className="mt-1 font-serif text-2xl font-semibold tracking-tight text-ink">{created.number}</p>
           <p className="mt-3 text-sm text-muted">İK ekibi genellikle 1 iş günü içinde yanıt verir.</p>
           <Button className="mt-5" onClick={onClose}>
             Tamam

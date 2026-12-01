@@ -7,7 +7,7 @@ export function StatTile({ icon: Icon, label, value, hint }: { icon: LucideIcon;
         <Icon className="size-4 text-brand" aria-hidden="true" />
         {label}
       </div>
-      <p className="mt-2 text-3xl font-bold tracking-tight tabular-nums">{value}</p>
+      <p className="mt-2 font-serif text-[32px] font-semibold leading-none tracking-tight tabular-nums">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   )
