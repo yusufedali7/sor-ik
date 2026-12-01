@@ -170,7 +170,7 @@ export default function HomePage() {
               <input
                 id="home-ask"
                 className="input"
-                placeholder="Örneğin: Kalan iznim ne kadar?"
+                placeholder="Bir soru yazın…"
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 maxLength={300}

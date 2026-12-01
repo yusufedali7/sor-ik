@@ -1,4 +1,4 @@
-# Sor İK — Yapay Zekâ Destekli İK Soru-Cevap Asistanı (Demo)
+# Atlas İK — Çalışan Portalı ve Sor İK Asistanı (Demo)
 
 **Sor İK**, kurgusal **Atlas Teknoloji A.Ş.** çalışanlarının izin, fazla mesai, maaş günü, şirket kuralları ve
 oryantasyon gibi konulardaki tekrar eden sorularını yanıtlayan bir İK asistanı prototipidir.
@@ -45,19 +45,26 @@ Yerelde yayın sürümünü denemek için: `BASE_PATH=/sor-ik/ npm run build && 
 
 | Ekran | Yol | Ne yapar |
 |---|---|---|
-| **Sohbet** | `/` | Karşılama + 6 öneri çipi, harf harf akan cevaplar, kişisel bakiye/mesai kartları, kaynak kartları, beğen/beğenme/kopyala/yorum, sohbet geçmişi, "Akıllı Bağlam" |
+| **Ana Sayfa** | `/` | Kişisel özet (kalan izin, sonraki maaş, bekleyen talep, bu ay mesai), hızlı işlemler, yaklaşanlar, duyurular ve Sor İK soru kutusu |
+| **Sor İK** | `/asistan` | Karşılama + 6 öneri çipi, harf harf akan cevaplar, kişisel bakiye/mesai kartları, kaynak kartları, beğen/beğenme/kopyala/yorum, sohbet geçmişi, "Akıllı Bağlam" |
 | **Dokümanlar** | `/dokumanlar` | Kategori filtresi + arama; okuma görünümü. Kaynak bağlantısı (`/dokumanlar/:id#bolum`) ilgili bölüme kaydırır ve vurgular |
 | **İzinlerim** | `/izinlerim` | Bakiye kartları, izin geçmişi, yeni izin talebi formu (iş günü sayımı, bakiye aşım uyarısı, "Bekliyor" olarak eklenir) |
 | **Yönetim** | `/yonetim` | En çok sorulan 10 soru, cevaplanamayan sorular, beğeni oranı, haftalık soru grafiği, İK talepleri, yeni SSS ekleme |
 
 Sağ üstteki **kullanıcı seçici** ile 5 çalışan arasında geçiş yapılır; cevaplar ve ekranlar o kişinin
-verisine göre değişir. Ay/güneş düğmesi açık/koyu tema arasında geçiş yapar. Mobilde yan menü alt sekme çubuğuna dönüşür.
+verisine göre değişir. Ay/güneş düğmesi açık/koyu tema arasında geçiş yapar.
+
+**Mobil:** yan menü 5 sekmeli alt çubuğa dönüşür; içerik alanını **sola/sağa kaydırarak** sekmeler arasında geçilir
+(Ana Sayfa → Sor İK → İzinlerim → Dokümanlar → Yönetim). Form alanları, tablolar ve açık pencereler kaydırmayı tetiklemez;
+form alanları 16 px olduğu için iOS odaklanınca sayfayı yakınlaştırmaz.
+
+**Görsel dil:** derin lacivert menü, kırık beyaz zemin, ölçülü şampanya vurgu; başlıklar Fraunces (serif), metin Inter.
 
 ---
 
 ## Demo senaryosu (kabul kriterleri)
 
-**Elif Yılmaz** (varsayılan kullanıcı) ile sohbet ekranında sırayla:
+**Elif Yılmaz** (varsayılan kullanıcı) ile **Sor İK** sekmesinde (ya da Ana Sayfa'daki soru kutusundan) sırayla:
 
 1. **"Kalan yıllık iznim ne kadar?"** → *Kalan yıllık izniniz: 9 gün* + ilerleme çubuğu. "9 gün"e tıklayınca ayrıntı paneli açılır.
 2. **"En son ne zaman izin aldım?"** → 03.11.2026 – 05.11.2026, 3 gün yıllık izin.
@@ -183,7 +190,7 @@ Gerçek bir sağlayıcıya geçmek için:
    }
    ```
 
-2. `src/pages/ChatPage.tsx` içindeki tek satırı değiştirin:
+2. `src/pages/ChatPage.tsx` içindeki tek satırı değiştirin (sayfa `/asistan` rotasındadır):
 
    ```ts
    const provider = new LlmAnswerProvider()   // önce: new MockAnswerProvider()

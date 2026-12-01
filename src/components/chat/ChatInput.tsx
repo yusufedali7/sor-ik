@@ -45,7 +45,7 @@ export function ChatInput({ onSend, disabled }: { onSend(q: string): void; disab
             submit()
           }
         }}
-        placeholder="İzin, mesai, maaş ya da şirket kuralları hakkında sorun…"
+        placeholder="Sorunuzu yazın…"
         className="max-h-36 min-h-10 flex-1 resize-none bg-transparent px-2.5 py-2 text-base sm:text-[15px] text-ink placeholder:text-faint focus:outline-none"
         maxLength={500}
       />

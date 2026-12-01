@@ -79,7 +79,7 @@ export default function ChatPage() {
         <div className="flex min-w-0 items-center gap-3">
           <AssistantAvatar size="lg" />
           <div className="min-w-0">
-            <h1 className="text-lg">Sor İK</h1>
+            <h1 className="text-lg max-md:sr-only">Sor İK</h1>
             <p className="flex items-center gap-1.5 truncate text-xs text-muted">
               <span className="size-1.5 rounded-full bg-ok" aria-hidden="true" /> Atlas Teknoloji İK asistanı
             </p>
