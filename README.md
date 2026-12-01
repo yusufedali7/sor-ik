@@ -7,6 +7,8 @@ oryantasyon gibi konulardaki tekrar eden sorularını yanıtlayan bir İK asista
 > Tüm veriler `src/mocks/` altındaki sahte dosyalardan gelir; "yapay zekâ" cevapları kural tabanlı ve
 > anahtar kelime eşleşmeli bir RAG simülasyonuyla üretilir. Uygulama tamamen tarayıcıda çalışır.
 
+**Canlı demo:** https://yusufedali7.github.io/sor-ik/ (masaüstü ve mobil)
+
 Asistanın temel ilkesi: **bilmediği konuda uydurmaz.** Dokümanlarda karşılığı olmayan sorularda
 "Bu konuda dokümanlarda bilgi bulamadım" der ve İK'ya talep oluşturmayı önerir.
 
@@ -30,6 +32,12 @@ npm run dev        # http://localhost:5173
 | `npm run test:watch` | Testleri izleme modunda çalıştırır |
 
 Ek ayar gerekmez; yazı tipi bile paket olarak geldiği için internetsiz çalışır.
+
+### Yayınlama (GitHub Pages)
+
+`main` dalına her push'ta `.github/workflows/deploy.yml` testleri çalıştırır, `BASE_PATH=/<repo-adı>/` ile derler ve
+GitHub Pages'e yükler. Doğrudan açılan alt sayfalar (ör. `/sor-ik/izinlerim`) için `404.html`, `index.html`'in kopyasıdır.
+Yerelde yayın sürümünü denemek için: `BASE_PATH=/sor-ik/ npm run build && npx vite preview --base /sor-ik/`.
 
 ---
 

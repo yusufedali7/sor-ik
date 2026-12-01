@@ -11,7 +11,8 @@ import { AppStateProvider } from './state/AppState'
 export default function App() {
   return (
     <AppStateProvider>
-      <BrowserRouter>
+      {/* GitHub Pages'te /sor-ik/ altında çalışır (vite.config.ts → base) */}
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <Routes>
           <Route element={<AppLayout />}>
             <Route index element={<ChatPage />} />
