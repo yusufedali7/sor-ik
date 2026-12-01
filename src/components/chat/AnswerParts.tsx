@@ -15,7 +15,7 @@ export function AnswerParts({
 }) {
   let budget = visibleChars
   return (
-    <p className="whitespace-pre-line text-[15px] leading-relaxed text-ink">
+    <p className="whitespace-pre-line break-words text-[15px] leading-relaxed text-ink">
       {parts.map((part, i) => {
         if (budget <= 0) return null
         const shown = part.text.slice(0, budget)

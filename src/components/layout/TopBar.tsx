@@ -1,12 +1,11 @@
 import { useLocation } from 'react-router-dom'
 import { AssistantAvatar } from '../ui/Avatar'
-import { NAV_ITEMS } from './nav'
+import { NAV_ITEMS, navIndexFor } from './nav'
 import { ThemeToggle } from './ThemeToggle'
 import { UserSwitcher } from './UserSwitcher'
 
 function titleFor(pathname: string) {
-  const match = NAV_ITEMS.find((n) => (n.end ? pathname === n.to : pathname.startsWith(n.to)))
-  return match?.label ?? 'Sor İK'
+  return NAV_ITEMS[navIndexFor(pathname)]?.label ?? 'Atlas İK'
 }
 
 export function TopBar() {

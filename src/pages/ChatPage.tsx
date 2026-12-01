@@ -1,5 +1,6 @@
 import { BrainCircuit, History, SquarePen } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { AssistantCard } from '../components/chat/AssistantCard'
 import { ChatHistoryDrawer } from '../components/chat/ChatHistoryDrawer'
 import { ChatInput } from '../components/chat/ChatInput'
@@ -23,13 +24,43 @@ export default function ChatPage() {
   const [historyOpen, setHistoryOpen] = useState(false)
   const [detail, setDetail] = useState<ValueAction | null>(null)
   const [ticketFor, setTicketFor] = useState<string | null>(null)
-  const listEnd = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  // Kullanıcı en alttaysa yeni içerikle birlikte aşağı kayılır; yukarı kaydırdıysa dokunulmaz.
+  // Yalnızca liste kabı kaydırılır (scrollIntoView bütün sayfayı da kaydırıp mobilde ekranı oynatıyordu).
+  const stickToBottom = useRef(true)
 
   const messages = conversation.messages
-  const lastText = messages[messages.length - 1]?.text.length ?? 0
+  const scrollToBottom = () => {
+    const el = listRef.current
+    if (el) el.scrollTop = el.scrollHeight
+  }
+
   useEffect(() => {
-    listEnd.current?.scrollIntoView({ block: 'end', behavior: 'smooth' })
-  }, [messages.length, lastText, conversation.id])
+    stickToBottom.current = true
+    scrollToBottom()
+  }, [messages.length, conversation.id])
+
+  useEffect(() => {
+    const content = contentRef.current
+    if (!content || typeof ResizeObserver === 'undefined') return
+    // Cevap harf harf yazılırken içerik büyür; en alttaysak takip et.
+    const ro = new ResizeObserver(() => stickToBottom.current && scrollToBottom())
+    ro.observe(content)
+    return () => ro.disconnect()
+  }, [])
+
+  // Ana Sayfa'daki soru kutusundan gelen soru (/asistan?q=…) bir kez gönderilir.
+  const [params, setParams] = useSearchParams()
+  const sentFromQuery = useRef<string | null>(null)
+  const { send, isBusy } = chat
+  useEffect(() => {
+    const q = params.get('q')?.trim()
+    if (!q || sentFromQuery.current === q || isBusy) return
+    sentFromQuery.current = q
+    send(q)
+    setParams({}, { replace: true })
+  }, [params, send, isBusy, setParams])
 
   const questionBefore = (index: number) =>
     messages
@@ -85,8 +116,17 @@ export default function ChatPage() {
       </div>
 
       {/* Mesajlar */}
-      <div className="min-h-0 flex-1 overflow-y-auto" aria-live="polite" aria-busy={chat.isBusy}>
-        <div className="mx-auto max-w-3xl space-y-6 px-4 py-6 md:px-6">
+      <div
+        ref={listRef}
+        onScroll={(e) => {
+          const el = e.currentTarget
+          stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80
+        }}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain"
+        aria-live="polite"
+        aria-busy={chat.isBusy}
+      >
+        <div ref={contentRef} className="mx-auto max-w-3xl space-y-6 px-4 py-6 md:px-6">
           {messages.length === 0 ? (
             <div className="fade-up pt-4 sm:pt-10">
               <AssistantAvatar size="lg" />
@@ -118,7 +158,6 @@ export default function ChatPage() {
               ),
             )
           )}
-          <div ref={listEnd} />
         </div>
       </div>
 

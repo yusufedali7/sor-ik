@@ -13,7 +13,7 @@ export default function NotFound() {
           description="Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir."
           action={
             <Link to="/" className={buttonClass('primary')}>
-              Sohbete dön
+              Ana sayfaya dön
             </Link>
           }
         />

@@ -104,7 +104,7 @@ export default function DocumentView() {
           <div className="mt-6 flex flex-wrap items-center gap-3 rounded-xl bg-card-muted px-4 py-3 text-sm text-muted">
             <MessagesSquare className="size-4 text-brand" aria-hidden="true" />
             Bu dokümanla ilgili sorunuz mu var?
-            <Link to="/" className="font-semibold text-brand hover:underline">Sor İK'ya sorun</Link>
+            <Link to="/asistan" className="font-semibold text-brand hover:underline">Sor İK'ya sorun</Link>
           </div>
         </article>
       </div>
